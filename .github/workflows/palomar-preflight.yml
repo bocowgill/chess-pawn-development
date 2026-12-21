@@ -1,0 +1,23 @@
+name: Palomar mechanical preflight
+run-name: "Palomar preflight for 856dde0"
+
+on:
+  push:
+    branches:
+      - codex/palomar-preflight
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  palomar-preflight:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@d066dabad07f4926a9cc6e51c0a69424d3305af0
+    with:
+      repository: ${{ github.repository }}
+      commit: "856dde0ed43253d4f206431d3cb8c7134bed53c9"
+      pipeline_commit: "d066dabad07f4926a9cc6e51c0a69424d3305af0"
+      request_id: pawndevel001
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'
